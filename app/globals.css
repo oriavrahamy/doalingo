@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+body {
+  color: var(--foreground);
+  background: #f0f0f0;
+  font-family: "Heebo", sans-serif;
+  direction: rtl;
+}
+
+@layer utilities {
+  .btn-primary {
+    @apply bg-duolingo-green hover:bg-duolingo-green-dark text-white font-bold py-3 px-6 rounded-xl transition-colors duration-200 text-lg shadow-md hover:shadow-lg active:scale-95;
+  }
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-100 text-gray-700 font-bold py-3 px-6 rounded-xl border-2 border-gray-300 transition-all duration-200 text-lg shadow-sm hover:shadow-md active:scale-95;
+  }
+}

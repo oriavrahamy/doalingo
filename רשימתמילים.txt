@@ -1,0 +1,469 @@
+soft -- רך
+
+something -- משהו
+
+sometimes -- לפעמים
+
+son -- בן
+
+soup -- מרק
+
+speak -- לדבר
+
+spoon -- כף
+
+star -- כוכב
+
+stop -- עצור
+
+story -- סיפור
+
+student -- סטודנט
+
+sugar -- סוכר
+
+summer -- קיץ
+
+sunny -- שטוף שמש
+
+sweater -- סוודר
+
+sweet -- מתוק
+
+swim -- לשחות
+
+tail -- זנב
+
+take -- לקחת
+
+taxi -- מונית
+
+that – ההוא
+
+thin -- רזה
+
+thirsty -- צמא
+
+thirteen -- שלוש עשרה
+
+through -- דרך
+
+tiger -- נמר
+
+time -- זמן
+
+tired -- עייף
+
+together -- יחד
+
+tomato -- עגבנייה
+
+tomorrow -- מחר
+
+tooth -- שן
+
+top – פסגה, ראש
+
+town -- עיירה
+
+toy -- צעצוע
+
+train -- רכבת
+
+trip -- טיול
+
+twelve -- שתיים עשרה
+
+twenty -- עשרים
+
+umbrella -- מטרייה
+
+vase -- אגרטל
+
+wait -- לחכות
+
+warm -- חמים
+
+wash -- לרחוץ
+
+watch – להביט, שעון יד
+
+weather – מג אוויר
+
+weekend -- סוף שבוע
+
+wheel -- גלגל
+
+white -- לבן
+
+wide -- רחב
+
+wind -- רוח
+
+winter -- חורף
+
+with -- עם
+
+wood -- עץ
+
+write -- לכתוב
+
+yellow -- צהוב
+
+young -- צעיר
+
+zoo – גן חיות
+nineteen -- תשע עשרה
+
+nurse – אחות
+
+nose -- אף
+
+number -- מספר
+
+only -- רק
+
+other -- אחר
+
+oven – תנור אפייה
+
+page -- עמוד
+
+parents -- הורים
+
+pink -- ורוד
+
+plane -- מטוס
+
+plate -- צלחת
+
+play -- לשחק
+
+pocket -- כיס
+
+police -- משטרה
+
+policeman -- שוטר
+
+poor -- עני
+
+postman -- דור
+
+pot -- סיר
+
+potato – תפוח אדמה
+
+present -- מתנה
+
+pull -- למשוך
+
+puppy -- כלבלב
+
+question -- שאלה
+
+quickly -- מהר
+
+rabbit -- ארנב
+
+rainy -- גשום
+
+read -- לקרוא
+
+refrigerator -- מקרר
+
+rice -- אורז
+
+rich -- עשיר
+
+ride – לנסוע, לרכב
+
+right – ימין, צודק, נכון
+
+ring -- טבעת
+
+river -- נהר
+
+road -- כביש
+
+roll -- לגלגל
+
+roof -- גג
+
+round -- עגול
+
+rug -- שטיח
+
+same – אותו הדבר
+
+sand -- חול
+
+scissors -- מספריים
+
+second -- שני
+
+seventeen -- שבע עשרה
+
+sick -- חולה
+
+sing -- שירה
+
+singer -- זמר
+
+sixteen -- שש עשרה
+
+sheep -- כיבשה
+
+short -- נמוך
+
+skirt -- חצאית
+
+slowly -- לאט
+
+smile -- לחייך
+
+snake -- נחש
+
+snow -- שלג
+
+soap -- סבון
+
+sock -- גרב
+
+sofa -- ספה
+frog -- צפרדע
+
+front -- לפני
+
+full -- מלא
+
+glass – כוס זכוכית, זכוכית
+
+glove -- כפפה
+
+goat -- עז
+
+gold -- זהב
+
+grandchild -- נכד/ה
+
+grandfather -- סבא
+
+grandmother -- סבתא
+
+grey -- אפור
+
+grocery store – חנות מכולת
+
+hair -- שיער
+
+hammer -- פטיש
+
+hand -- יד
+
+hard -- קשה
+
+hear -- לשמוע
+
+heart -- לב
+
+high -- גבוה
+
+homework – שיעורי בית
+
+hour -- שעה
+
+hungry -- רעב
+
+ice cream -- גלידה
+
+important -- חשוב
+
+interesting -- מעניין
+
+jacket – ז'קט
+
+kettle -- קומקום
+
+key -- מפתח
+
+kiss -- לנשק
+
+knee -- ברך
+
+knife -- סכין
+
+lamb -- טלה
+
+lamp -- מנורה
+
+leaf -- עלה
+
+left -- שמאל
+
+letter -- מכתב
+
+library -- ספרייה
+
+light -- אור / קל
+
+line – קו, שורה
+
+lion -- אריה
+
+lips -- שפתיים
+
+live -- לחיות
+
+lock – מנעול
+
+look -- להסתכל
+
+many -- הרבה
+
+middle -- אמצע
+
+minute -- דקה
+
+money -- כסף
+
+monkey -- קוף
+
+mountain -- הר
+
+mouth -- פה
+
+movie -- סרט
+
+music -- מוסיקה
+
+nail -- מסמר
+
+narrow -- צר
+
+near -- קרוב
+
+neighborhood -- שכונה
+
+new -- חדש
+a lot -- הרבה
+
+air -- אוויר
+
+airplane -- מטוס
+
+always -- תמיד
+
+ant -- נמלה
+
+ball -- כדור
+
+bank -- בנק
+
+basket -- סל
+
+bear -- דב
+
+bee -- דבורה
+
+behind -- מאחורי
+
+bell -- פעמון
+
+bicycle -- אופניים
+
+bite-- לנשוך
+
+blood -- דם
+
+boots -- מגפיים
+
+bridge -- גשר
+
+broccoli -- ברוקולי
+
+broken -- שבור
+
+bus -- אוטובוס
+
+busy -- עסוק
+
+button -- כפתור
+
+camel -- גמל
+
+camera -- מצלמה
+
+car -- מכונית
+
+carpet -- שטיח
+
+celery -- סלרי
+
+cheap -- זול
+
+chicken -- תרנגול
+
+cloud -- ענן
+
+coins -- מטבעות
+
+computer -- מחשב
+
+corn -- תירס
+
+curtain -- וילון
+
+dance -- ריקוד
+
+dancer -- רקדן
+
+dark – חשוך, כהה
+daughter -- בת
+
+deer – צבי
+
+desk – שולחן כתיבה
+
+doctor -- רופא
+
+drawer -- מגירה
+
+duck -- ברוז
+
+earth – אדמה, כדור הארץ
+
+eighteen -- שמונה עשרה
+
+eleven -- אחד עשרה
+
+empty -- ריק
+
+end -- סוף
+
+every -- כל
+
+evening -- ערב
+
+expensive -- יקר
+
+farmer -- איכר
+
+fast -- מהר
+
+fat -- שמן
+
+field -- שדה
+
+fifteen -- חמש עשרה
+
+fire -- אש
+
+flag -- דגל
+
+football – כדור רגל
+
+fourteen -- ארבע עשרה
+
+fork -- מזלג
+
+free – חינם, חופשי
