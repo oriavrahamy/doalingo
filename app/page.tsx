@@ -2,21 +2,20 @@
 
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
-import { getTotalLessons, getLessonWords } from "@/lib/words"
+import { getLessonGroups, type LessonGroup } from "@/lib/words"
 import { getAllLessonProgress, getTotalXp } from "@/lib/storage"
-import { Heart, Trophy, Sparkles, ChevronLeft, ChevronRight } from "lucide-react"
+import { Heart, Trophy, Sparkles, ChevronLeft, ChevronDown, ChevronUp, BookOpen } from "lucide-react"
 
 export default function Home() {
   const router = useRouter()
+  const [groups, setGroups] = useState<LessonGroup[]>([])
   const [progress, setProgress] = useState<Record<string, { completed: boolean; bestScore: number; xpEarned: number }>>({})
   const [totalXp, setTotalXp] = useState(0)
   const [hearts, setHeartsState] = useState(5)
-  const totalLessons = getTotalLessons()
-  const [currentPage, setCurrentPage] = useState(0)
-  const lessonsPerPage = 5
-  const totalPages = Math.ceil(totalLessons / lessonsPerPage)
+  const [expandedLetters, setExpandedLetters] = useState<Set<string>>(new Set())
 
   useEffect(() => {
+    setGroups(getLessonGroups())
     const load = () => {
       setProgress(getAllLessonProgress())
       setTotalXp(getTotalXp())
@@ -28,13 +27,18 @@ export default function Home() {
     return () => clearInterval(interval)
   }, [])
 
-  const startLesson = (index: number) => {
-    router.push(`/lesson/${index}`)
+  const startSubLesson = (subLessonId: number) => {
+    router.push(`/lesson/${subLessonId}`)
   }
 
-  const pageStart = currentPage * lessonsPerPage
-  const pageEnd = pageStart + lessonsPerPage
-  const visibleLessons = Array.from({ length: totalLessons }, (_, i) => i).slice(pageStart, pageEnd)
+  const toggleLetter = (letter: string) => {
+    setExpandedLetters(prev => {
+      const next = new Set(prev)
+      if (next.has(letter)) next.delete(letter)
+      else next.add(letter)
+      return next
+    })
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-duolingo-green/10 to-white">
@@ -58,79 +62,94 @@ export default function Home() {
 
       <main className="max-w-2xl mx-auto px-4 py-8">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">ברוכים הבאים ל-Doalingo!</h1>
-          <p className="text-gray-500 text-lg">למד אנגלית בקלות ובכיף</p>
+          <h1 className="text-3xl font-extrabold text-gray-800 mb-2">
+            שלום אריאל 👋 ברוכים הבאים לדואלינגו
+          </h1>
+          <p className="text-gray-500 text-lg">נוצר על ידי אורי אברהם ישרזדה</p>
         </div>
 
-        <div className="grid gap-3">
-          {visibleLessons.map((lessonIndex) => {
-            const lessonWords = getLessonWords(lessonIndex)
-            const prog = progress[String(lessonIndex)]
-            const isCompleted = prog?.completed ?? false
-            const bestScore = prog?.bestScore ?? 0
-            const xp = prog?.xpEarned ?? 0
+        <div className="space-y-3">
+          {groups.map((group) => {
+            const isExpanded = expandedLetters.has(group.letter)
+            const completedInGroup = group.subLessons.filter(
+              s => progress[String(s.id)]?.completed
+            ).length
 
             return (
-              <button
-                key={lessonIndex}
-                onClick={() => startLesson(lessonIndex)}
-                className="bg-white rounded-2xl p-4 shadow-sm border-2 border-gray-100 hover:border-duolingo-green/50 hover:shadow-md transition-all duration-200 text-right active:scale-[0.98] group"
-              >
-                <div className="flex items-center justify-between">
+              <div key={group.letter} className="bg-white rounded-2xl shadow-sm border-2 border-gray-100 overflow-hidden">
+                <button
+                  onClick={() => toggleLetter(group.letter)}
+                  className="w-full p-4 flex items-center justify-between hover:bg-gray-50 transition-colors"
+                >
                   <div className="flex items-center gap-3">
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold ${
-                      isCompleted
-                        ? "bg-duolingo-green/10 text-duolingo-green"
-                        : "bg-gray-100 text-gray-400"
-                    }`}>
-                      {lessonIndex + 1}
+                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-duolingo-green to-duolingo-green-dark flex items-center justify-center shadow-md">
+                      <span className="text-2xl font-extrabold text-white">{group.letter}</span>
                     </div>
-                    <div>
-                      <h3 className="font-bold text-gray-800 text-lg">
-                        שיעור {lessonIndex + 1}
+                    <div className="text-right">
+                      <h3 className="font-bold text-lg text-gray-800">
+                        האות {group.letter}
                       </h3>
                       <p className="text-sm text-gray-400">
-                        {lessonWords.length} מילים
-                        {isCompleted && ` · ${xp} XP`}
+                        {group.subLessons.length} תתי-שיעורים · {completedInGroup}/{group.subLessons.length} הושלמו
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    {isCompleted && (
-                      <div className="flex items-center gap-1 bg-green-50 px-2.5 py-1 rounded-full">
-                        <Sparkles className="w-3.5 h-3.5 text-duolingo-green" />
-                        <span className="text-xs font-bold text-duolingo-green">{bestScore}%</span>
-                      </div>
-                    )}
-                    <ChevronLeft className="w-5 h-5 text-gray-300 group-hover:text-duolingo-green transition-colors" />
+                  {isExpanded ? (
+                    <ChevronUp className="w-5 h-5 text-gray-400" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5 text-gray-400" />
+                  )}
+                </button>
+
+                {isExpanded && (
+                  <div className="px-4 pb-4 space-y-2">
+                    {group.subLessons.map((sub) => {
+                      const prog = progress[String(sub.id)]
+                      const isCompleted = prog?.completed ?? false
+                      const bestScore = prog?.bestScore ?? 0
+                      const xp = prog?.xpEarned ?? 0
+
+                      return (
+                        <button
+                          key={sub.id}
+                          onClick={() => startSubLesson(sub.id)}
+                          className="w-full bg-gray-50 rounded-xl p-3 flex items-center justify-between hover:bg-gray-100 transition-all active:scale-[0.98] group border border-gray-200"
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                              isCompleted
+                                ? "bg-duolingo-green/10 text-duolingo-green"
+                                : "bg-white text-gray-400 border border-gray-200"
+                            }`}>
+                              <BookOpen className="w-5 h-5" />
+                            </div>
+                            <div className="text-right">
+                              <p className="font-bold text-sm text-gray-700">
+                                {sub.words.map(w => w.english).join(", ")}
+                              </p>
+                              <p className="text-xs text-gray-400">
+                                {sub.words.length} מילים {isCompleted && `· ${xp} XP`}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            {isCompleted && (
+                              <div className="flex items-center gap-1 bg-green-50 px-2 py-1 rounded-full">
+                                <Sparkles className="w-3 h-3 text-duolingo-green" />
+                                <span className="text-xs font-bold text-duolingo-green">{bestScore}%</span>
+                              </div>
+                            )}
+                            <ChevronLeft className="w-4 h-4 text-gray-300 group-hover:text-duolingo-green transition-colors" />
+                          </div>
+                        </button>
+                      )
+                    })}
                   </div>
-                </div>
-              </button>
+                )}
+              </div>
             )
           })}
         </div>
-
-        {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-4 mt-6">
-            <button
-              onClick={() => setCurrentPage(p => Math.max(0, p - 1))}
-              disabled={currentPage === 0}
-              className="btn-secondary disabled:opacity-30 disabled:cursor-not-allowed"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-            <span className="text-gray-500 text-sm">
-              עמוד {currentPage + 1} מתוך {totalPages}
-            </span>
-            <button
-              onClick={() => setCurrentPage(p => Math.min(totalPages - 1, p + 1))}
-              disabled={currentPage >= totalPages - 1}
-              className="btn-secondary disabled:opacity-30 disabled:cursor-not-allowed"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-          </div>
-        )}
       </main>
     </div>
   )
